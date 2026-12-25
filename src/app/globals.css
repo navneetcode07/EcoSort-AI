@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-muted: #eef3f0;
+  --surface-elevated: #fcfefd;
+  --border: #dce4df;
+  --border-strong: #c3d0c8;
+  --ink: #0f1d18;
+  --ink-secondary: #3b4f47;
+  --ink-muted: #647870;
+  --accent: #0d7a5f;
+  --accent-hover: #09614b;
+  --accent-soft: #e4f3ee;
+  --accent-ink: #ffffff;
+  --map-bg: #e9f0ec;
+  --map-water: #cce4ee;
+  --map-park: #d7ebd9;
+  --map-road: #f8faf9;
+}
+
+.dark {
+  --bg: #0b1210;
+  --surface: #121c18;
+  --surface-muted: #172420;
+  --surface-elevated: #16231e;
+  --border: #23332d;
+  --border-strong: #32473f;
+  --ink: #eef5f2;
+  --ink-secondary: #bdd0c8;
+  --ink-muted: #849c92;
+  --accent: #18a580;
+  --accent-hover: #22b992;
+  --accent-soft: #103229;
+  --accent-ink: #06140f;
+  --map-bg: #0f1916;
+  --map-water: #122c38;
+  --map-park: #142a1f;
+  --map-road: #1f2e28;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family:
+      "Plus Jakarta Sans",
+      "Inter",
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family:
+      "JetBrains Mono",
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+  }
+}
+
+/* Subtle civic grid backdrop */
+.bg-civic-grid {
+  background-image:
+    linear-gradient(to right, rgba(13, 122, 95, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 122, 95, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark .bg-civic-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 165, 128, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 165, 128, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scan line animation for AI studio */
+@keyframes ecosort-scan {
+  0% {
+    top: 0%;
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.95;
+  }
+}
+
+.animate-ecosort-scan {
+  animation: ecosort-scan 2.1s ease-in-out infinite;
+}
+
+/* Subtle pulsing marker for map & live status */
+@keyframes ecosort-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: ecosort-pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes ecosort-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-route-dash {
+  animation: ecosort-dash 1.2s linear infinite;
+}
+
+/* Thin crisp scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 120, 112, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 120, 112, 0.5);
+}
+
+/* Tabular figures for KPI telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
